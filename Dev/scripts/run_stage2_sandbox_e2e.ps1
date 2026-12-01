@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 # @module: Dev/scripts/run_stage2_sandbox_e2e.ps1
 # @purpose: Consolidated 1-3 launch 4-drive Stage 2 E2E harness with exebox-stream (http://127.0.0.1:5005), dynamic reEngine discovery, ephemeral ports, host-load perf, and cross-restart persistence.
-# @depends-on: Dev/reCart.slnx, reEngine Builds\, exebox-stream/scripts/start_exebox_stream.ps1, audit_installer.ps1
+# @depends-on: Dev/reCart.slnx, reEngine Builds\, e2e-qa/viewer/scripts/start_exebox_stream.ps1, audit_installer.ps1
 # @exports: Stage 2 E2E harness (v0.1.4+)
 
 [CmdletBinding()]
@@ -113,7 +113,7 @@ function Send-HubEvent([string]$Type, [string]$StepId, [string]$Title, [string]$
 }
 
 function Start-SuiteStream([int]$TargetPid, [int]$AutomationPort, [string]$AutomationToken) {
-    $streamScript = Join-Path $env:USERPROFILE ".gemini\config\skills\exebox-stream\scripts\start_exebox_stream.ps1"
+    $streamScript = Join-Path $env:USERPROFILE ".gemini\config\skills\e2e-qa\viewer\scripts\start_exebox_stream.ps1"
     if (-not (Test-Path -LiteralPath $streamScript)) { return $null }
     $ctrlFile = Join-Path $sandbox ("exebox_ctrl_" + [Guid]::NewGuid().ToString("N").Substring(0, 8) + ".txt")
     $argList = @(

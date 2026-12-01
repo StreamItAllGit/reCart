@@ -134,11 +134,11 @@ dotnet test Dev\reCart.slnx -c Debug -p:ReCartTestAutomation=true --no-build
 
 ## Documentation
 
-- **Feature Map & Code Registry:** [`FEATURES.md`](FEATURES.md)
-- **Milestones & Roadmap (`v0.1.0` -> `v1.0.0` + `v2.0.0–v5.0.0`):** [`ROADMAP.md`](ROADMAP.md)
+- **Feature Map & Code Registry:** [`FEATURES.md`](Dev/docs/FEATURES.md)
+- **Milestones & Roadmap (`v0.1.0` -> `v1.0.0` + `v2.0.0–v5.0.0`):** [`ROADMAP.md`](Dev/docs/ROADMAP.md)
 - **Changelog:** [`CHANGELOG.md`](CHANGELOG.md)
-- **Security Policy:** [`SECURITY.md`](SECURITY.md)
-- **Contributing Guide:** [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- **Security Policy:** [`SECURITY.md`](.github/SECURITY.md)
+- **Contributing Guide:** [`CONTRIBUTING.md`](.github/CONTRIBUTING.md)
 - **Technical & User Manuals (`Dev/docs/`):**
   - [`CHARTER.md`](Dev/docs/CHARTER.md) — Conceptual mission, clean-room boundaries, and engineering heuristics
   - [`ARCHITECTURE.md`](Dev/docs/ARCHITECTURE.md) — System design, 4-tier AOT/IR execution stack, two-phase video & Blip-buffer pipelines, and slice boundaries

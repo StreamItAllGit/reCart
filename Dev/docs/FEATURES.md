@@ -42,7 +42,7 @@ Maps every capability of **`reCart`** (3-way alias: `reCart` <-> `reCartOne` <->
 
 ---
 
-##  Live Feature Cards (`v0.1.4` Track)
+## Live Feature Cards (`v0.1.4` Track)
 
 ### Clean-Room Module ABI & Manifest (`reCart.Contracts`)
 - **What it does:** Defines the stable binary ABI (`ICartRecompGameModule`, `ICartMachineRuntime`, `ICartMapper` with numeric `MapperId`/`SubmapperId`, `ICartMemoryBus`, `ICartCpuContext`, `ICartPpuController`, `ICartApuSink`, `ICartQuickSaveProvider`, `CartRegionTimingProfile`, `CartRomHeaderParser`, `CartExecutionTierMode`), clean-room recipe/header helpers (`CartAotRecipeSpec`, `CartPrgHeaderSynthesizer`), identity constants (`EngineId = "reCart"`, `LegacyAliasEngineIds = ["reCartOne", "reNes"]`, `PlatformId = "nes"`, `HostProtocolVersion = "0.6.2"`, `MinSuiteVersion = "0.6.0"`, `UmbrellaSubpath = "StreamItAll\\reEngine\\engines\\reCart\\..."`, `NtscFrameRateHz = 60.0988`, `AllowAutoStart = false`), and `CartPackageManifest`.

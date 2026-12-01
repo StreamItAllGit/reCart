@@ -59,7 +59,7 @@ function Sanitize-Markdown([string]$Text) {
     $c = [regex]::Replace([regex]::Replace([regex]::Replace($c, '\[([^\]]+)\]\(file:///[^)]+\)', '$1'), '\[([^\]]+)\]\((?:\./|\.\.[\\/])*(?:Dev|src|tests|docs|scripts|lib|assets)[\\/][^)]+\)', '$1'), '\[([^\]]+)\]\((?:\.\.[\\/])+[^)]+\)', '$1')
     $c = [regex]::Replace($c, '`file:///[^`\r\n]+`|file:///[^\s`)\]]+', '')
     $userEsc = if ([string]::IsNullOrWhiteSpace($env:USERNAME)) { "" } else { "|" + [regex]::Escape($env:USERNAME) }
-    $drop = "(?i)Dev[\\/](?:src|tests|docs|scripts|lib|assets)|SharedLibs[\\/]|audit_(?:installer|dossier)\.ps1|[CD]:[\\/](?:Projects|Users|Programs)|_DevBible|\bDev Bible\b$userEsc"
+    $drop = "(?i)Dev[\\/](?:src|tests|docs|scripts|lib|assets)|_?SharedLibs[\\/]|audit_(?:installer|dossier)\.ps1|[CD]:[\\/](?:Projects|Users|Programs)|_DevBible|\bDev Bible\b$userEsc"
     $lines = foreach ($line in ($c -split "\r?\n")) {
         if ($line -match '^\s*[-*]\s+\*\*(?:Entry Points|Verification Tests|Extension Point[^*]*|Tests):\*\*') { continue }
         $s = [regex]::Replace($line, '`?@(?:pland|dean|devv|inspecter|tessa|nora|milo|simon|julian|holly|rowan|coordinator|monitor|everyone)[a-z0-9-]*`?', '')
@@ -73,7 +73,7 @@ function Sanitize-Markdown([string]$Text) {
 
 function Assert-NoEndUserLeaks([string]$Path, [string]$Text) {
     $userEsc = if ([string]::IsNullOrWhiteSpace($env:USERNAME)) { "" } else { "|" + [regex]::Escape($env:USERNAME) }
-    $m = [regex]::Match($Text, "(?i)file:///|Dev[\\/](?:src|tests|docs|scripts|lib|assets)|SharedLibs[\\/]|audit_(?:installer|dossier)\.ps1|[CD]:[\\/](?:Projects|Users|Programs)|_DevBible|\bDev Bible\b|@(?:pland|dean|devv|inspecter|tessa|nora|milo|simon|julian|holly|rowan|coordinator|monitor|everyone)\b$userEsc")
+    $m = [regex]::Match($Text, "(?i)file:///|Dev[\\/](?:src|tests|docs|scripts|lib|assets)|_?SharedLibs[\\/]|audit_(?:installer|dossier)\.ps1|[CD]:[\\/](?:Projects|Users|Programs)|_DevBible|\bDev Bible\b|@(?:pland|dean|devv|inspecter|tessa|nora|milo|simon|julian|holly|rowan|coordinator|monitor|everyone)\b$userEsc")
     if ($m.Success) { throw "End-user markdown leak in '$Path': '$($m.Value)'." }
 }
 
@@ -227,7 +227,7 @@ if ((-not $SkipSigning) -and (Test-Path -LiteralPath $auditScript)) {
 }
 
 Write-Host "[5/6] Publishing immutable SharedLibs\reCart\v$Version & Latest..."
-$sharedRoot = Join-Path $projectsRoot "SharedLibs\reCart"
+$sharedRoot = Join-Path $projectsRoot "_SharedLibs\reCart"
 $libOutputs = @("reCart.Contracts", "reCart.Core", "reCart.Compiler", "reCart.Decomp") | ForEach-Object { @{ Dir = (Join-Path $devDir "src\$_\bin\Release\net8.0"); Prefix = $_ } }
 foreach ($lo in $libOutputs) { Assert-BinaryPurity (Join-Path $lo.Dir "$($lo.Prefix).dll") $noGui }
 foreach ($sdkDir in @((Join-Path $sharedRoot "v$Version"), (Join-Path $sharedRoot "Latest"))) {
