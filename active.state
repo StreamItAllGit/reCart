@@ -16,20 +16,25 @@
   "productionSubpath": "StreamItAll\\reEngine\\engines\\reCart",
   "supersededBy": null,
   "tasklistDetailLevel": 3,
-  "openTaskCount": 11,
-  "completedTaskCount": 10,
+  "openTaskCount": 10,
+  "completedTaskCount": 11,
   "openReportCount": 0,
   "isPublicRepo": true,
   "requireHumanReviewBeforePush": false,
   "discordPost": {
     "isEnabled": true,
-    "serverName": null,
-    "guildId": null,
-    "channelName": null,
-    "channelId": null,
-    "deliveryMethod": "webhook",
+    "serverName": "Stream & Friends",
+    "guildId": "106436280111349760",
+    "channelName": "updates",
+    "channelId": "1571994990165368962",
     "secretEnvKey": "DISCORD_WEBHOOK_FOUNDATION",
-    "autoPostOnRelease": true
+    "releaseChannelName": "releases",
+    "releaseChannelId": "1571995051322646558",
+    "releaseSecretEnvKey": "DISCORD_WEBHOOK_STREAMDOESDEV_RELEASES",
+    "deliveryMethod": "webhook",
+    "autoPostOnCommit": true,
+    "autoPostOnRelease": true,
+    "postMode": "direct"
   },
   "gates": {
     "isGate0ScopePassed": true,
@@ -39,7 +44,7 @@
     "isTessaSynced": true
   },
   "notes": "v0.1.4 stabilization, parity, hot-path optimization, Stage 2 E2E & public polish (Foundation v0.5.5, reEngine v0.6.2, SharedLibs\\reCart\\v0.1.4): D5 v2 isVerified bridge, ERR-001 zero empty catches, silent-idle demo audio, 0/8/16 live OverscanCrop refresh, F1 drawer deduplication, PlayerCliOptionHelpers CLI superset, Launcher interactive detach + KILL_ON_JOB_CLOSE, Core/Player hot-path optimizations, pre-1.0 v0.1.4 Media Gate visibility, CHARTER.md + 0.2.0-0.4.0 draft plans + public doc scrub, 125/125 isolated tests (0 warnings), and Stage 2 E2E PASS (http://127.0.0.1:5005); 0 open reports (RPT-0518 tracked in SPEC.neuroplay-0.5-recart-nes-recomp-integration.md for v0.3.0/v0.7.0).",
-  "updatedAtUtc": "2026-12-03T02:51:39Z",
+  "updatedAtUtc": "2026-12-03T02:53:09Z",
   "projectRole": "sdk",
   "projectCluster": "reEngine & Recomp"
 }
