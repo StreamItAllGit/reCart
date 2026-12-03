@@ -16,8 +16,8 @@
   "productionSubpath": "StreamItAll\\reEngine\\engines\\reCart",
   "supersededBy": null,
   "tasklistDetailLevel": 3,
-  "openTaskCount": 8,
-  "completedTaskCount": 13,
+  "openTaskCount": 7,
+  "completedTaskCount": 14,
   "openReportCount": 0,
   "isPublicRepo": true,
   "requireHumanReviewBeforePush": false,
@@ -44,7 +44,7 @@
     "isTessaSynced": true
   },
   "notes": "v0.1.4 stabilization, parity, hot-path optimization, Stage 2 E2E & public polish (Foundation v0.5.5, reEngine v0.6.2, SharedLibs\\reCart\\v0.1.4): D5 v2 isVerified bridge, ERR-001 zero empty catches, silent-idle demo audio, 0/8/16 live OverscanCrop refresh, F1 drawer deduplication, PlayerCliOptionHelpers CLI superset, Launcher interactive detach + KILL_ON_JOB_CLOSE, Core/Player hot-path optimizations, pre-1.0 v0.1.4 Media Gate visibility, CHARTER.md + 0.2.0-0.4.0 draft plans + public doc scrub, 125/125 isolated tests (0 warnings), and Stage 2 E2E PASS (http://127.0.0.1:5005); 0 open reports (RPT-0518 tracked in SPEC.neuroplay-0.5-recart-nes-recomp-integration.md for v0.3.0/v0.7.0).",
-  "updatedAtUtc": "2026-12-03T04:24:58Z",
+  "updatedAtUtc": "2026-12-03T04:30:31Z",
   "projectRole": "sdk",
   "projectCluster": "reEngine & Recomp"
 }
